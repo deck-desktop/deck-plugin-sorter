@@ -26,6 +26,6 @@ Settings and the list of recent moves are kept in `data\sorter\` in Deck's confi
 
 The plugin brings two tools to Deck's MCP server:
 
-- `deck_sort_downloads` sorts the folder with the same rules. `dryRun` lists what would move
+- `sort_downloads` sorts the folder with the same rules. `dryRun` lists what would move
   without moving anything, and `dir` sorts a different folder.
-- `deck_sort_rules` shows the folder, whether auto-sort is on, and every rule.
+- `sort_rules` shows the folder, whether auto-sort is on, and every rule.

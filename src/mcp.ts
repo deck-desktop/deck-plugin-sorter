@@ -41,7 +41,7 @@ export function register(server: McpServer, deck: DeckMcp) {
   const config = (): SortConfig => ({ ...DEFAULT_CONFIG, ...readJson<Partial<SortConfig>>(CFG_KEY, {}) });
 
   server.tool(
-    "deck_sort_downloads",
+    "sort_downloads",
     "Sort the downloads folder into category folders by file type, using the Sorter plugin's " +
       "own rules. Files still downloading or touched in the last two minutes are left alone.",
     {
@@ -83,7 +83,7 @@ export function register(server: McpServer, deck: DeckMcp) {
   );
 
   server.tool(
-    "deck_sort_rules",
+    "sort_rules",
     "Show the Sorter plugin's configuration: the folder it watches, whether the automatic " +
       "sweep is on, and which extensions map to which category folder.",
     {},
