@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.0 (unreleased)
+## 1.2.0 (2026-12-12)
 
 - Its MCP tools lost the `deck_` prefix: `sort_downloads`, `sort_rules` (was `deck_sort_downloads`,
   `deck_sort_rules`). An "always allow" rule saved for an old name needs adding again. Needs Deck
