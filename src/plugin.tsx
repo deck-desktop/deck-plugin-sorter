@@ -16,8 +16,11 @@ import { readConfig, writeConfig, readLog, runSort, startSweep } from "./io";
 
 // Started at module scope, not in the component: Deck unmounts a module when you navigate away,
 // and auto-sort has to keep working while you are elsewhere.
+// Not on Deck's phone app (where window.__deck.mobile is), which imports this file for its Mobile view: the PC
+// is already the one sweeping.
+const onPhone = !!(window as unknown as { __deck?: { mobile?: unknown } }).__deck?.mobile;
 /** Called by Deck before a reload re-imports this plugin, so the old copy's sweep stops. */
-export const dispose = startSweep();
+export const dispose = onPhone ? () => {} : startSweep();
 
 /** Group log entries into a short human line: "12 recent • Images, Videos". */
 function logSummary(log: MovedEntry[]): string {
@@ -241,3 +244,9 @@ export default function Sorter() {
     </div>
   );
 }
+
+// A pane as well as a tab, as every tool can be; and so the phone's + offers it too.
+export const PaneView = () => <Sorter />;
+
+// Its tab on Deck's phone app: the folder, the auto-sort settings and the rules, drawn for a phone (mobile/Mobile.tsx).
+export { Mobile } from "./mobile/Mobile";
